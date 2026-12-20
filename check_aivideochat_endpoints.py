@@ -37,6 +37,14 @@ CORE_PAGES = [
     [
         "AI That Can See You Through Camera",
         "https://aivideochat.im/ai-that-can-see-you-through-camera"
+    ],
+    [
+        "AI Omegle Alternative (No Sign-Up)",
+        "https://aivideochat.im/ai-omegle-alternative"
+    ],
+    [
+        "50 AI Companions Plaza",
+        "https://aivideochat.im/ai-companions"
     ]
 ]
 

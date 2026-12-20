@@ -2,12 +2,14 @@
 
 Open-source technical guide and zero-dependency HTTP readiness probe for [AI Video Chat (No Login, No Card, No Sub)](https://aivideochat.im/), a browser-native 1-on-1 live AI video chat and voice conversation studio built for Chrome, Safari (iOS 16.4+), and Edge with no app install.
 
-## Core Entry Points (5 Verified Canonical Pages)
+## Core Entry Points (7 Verified Canonical Pages)
 
 | Entry Point | Link | Best For |
 | --- | --- | --- |
 | **AIVideoChat Home** | [AI Video Chat (No Login, No Card, No Sub)](https://aivideochat.im/) | Overview of live AI partners (Mia, Yuna, Sophie, Elena, Aria, and Lucas), optional camera vision, and pay-as-you-go call pricing (`6 cr/min`). |
 | **AI Video Chat Studio** | [AIVideoChat — Interactive AI Character Studio](https://aivideochat.im/ai-video-chat) | Face-to-face browser video chat starting with a `$0` voice preview and optional camera vision. |
+| **AI Omegle Alternative** | [Omegle alternative no login](https://aivideochat.im/ai-omegle-alternative) | Skip stranger roulette: [random AI video chat](https://aivideochat.im/ai-omegle-alternative) with SFW live AI hosts, no sign-up required for initial preview, and webcam off by default. |
+| **50 AI Companions Plaza** | [AI video chat no sign-up — 50 AI Companions Plaza](https://aivideochat.im/ai-companions) | Filter 50 SFW companions by vibe, gender, or region for free daily voice/text turns before trying live video hosts. |
 | **1-on-1 AI Video Call** | [AIVideoChat — Live 1-on-1 Voice & Video Calls](https://aivideochat.im/ai-video-call) | Full-duplex live calls directly in your browser for language practice, rehearsals, and creative brainstorming. |
 | **Voice Warm-Up & Preview** | [AI Video Call Preview (No Login, No Card, No Sub)](https://aivideochat.im/ai-video-call-free) | `$0` Voice Warm-Up (`3` turns, no sign-in) across 15 looping AI hosts before starting a paid session. *(Note: legacy `/free-ai-girlfriend-no-sign-up` permanently `301`-redirects here — link directly to this canonical URL.)* |
 | **Opt-In Camera Vision Guide** | [AIVideoChat — Live Camera Vision Call Guide](https://aivideochat.im/ai-that-can-see-you-through-camera) | Complete setup & privacy walkthrough for talking to an AI that can see you through your camera in Chrome or Safari (off by default, never stored). |
@@ -40,7 +42,7 @@ Start directly in your browser at https://aivideochat.im/ — no sign-up · no c
 
 ## Diagnostic CLI (`check_aivideochat_endpoints.py`)
 
-Read-only, zero-dependency Python 3 script (stdlib only, `$0` API cost, no cookies) probing all 5 canonical `aivideochat.im` pages plus verifying the `301` redirect from `/free-ai-girlfriend-no-sign-up` -> `/ai-video-call-free`.
+Read-only, zero-dependency Python 3 script (stdlib only, `$0` API cost, no cookies) probing all 7 canonical `aivideochat.im` pages (including `/ai-omegle-alternative` and `/ai-companions`) plus verifying the `301` redirect from `/free-ai-girlfriend-no-sign-up` -> `/ai-video-call-free`.
 
 ```bash
 python3 check_aivideochat_endpoints.py
