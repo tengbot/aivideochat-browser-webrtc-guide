@@ -1,65 +1,51 @@
-# AIVideoChat Browser WebRTC & Voice Readiness Guide
+# AIVideoChat Browser WebRTC & Live Vision Guide
 
-Open-source technical guide and zero-dependency HTTP readiness probe for [AIVideoChat](https://aivideochat.im/), a browser-based 1-on-1 live AI video chat and voice conversation studio built to run directly in Chrome, Safari (iOS 16.4+), and Edge with no app installation.
+Open-source technical guide and zero-dependency HTTP readiness probe for [AI Video Chat (No Login, No Card, No Sub)](https://aivideochat.im/), a browser-native 1-on-1 live AI video chat and voice conversation studio built for Chrome, Safari (iOS 16.4+), and Edge with no app install.
 
-## Core Pages (4 High-Intent Browser Entry Points)
+## Core Entry Points (5 Verified Canonical Pages)
 
-| Entry Point | URL | Best For |
+| Entry Point | Link | Best For |
 | --- | --- | --- |
-| **AIVideoChat Home** | [Make an AI Character Talk Live](https://aivideochat.im/) | Overview of live AI partners (Mia, Yuna, Sophie, Elena, Aria, and Lucas), optional camera vision, and pay-as-you-go call pricing. |
-| **AI Video Chat Studio** | [AI Video Chat with AI Characters](https://aivideochat.im/ai-video-chat) | Interactive face-to-face browser video chat with AI characters, starting with a free voice preview ($0) and optional camera. |
-| **1-on-1 AI Video Call** | [AI Video Call: 1-on-1 Face-to-Face Calls](https://aivideochat.im/ai-video-call) | Full-duplex live voice and video calls directly in your browser for language practice, rehearsals, and creative brainstorming. |
-| **Free Voice Warm-Up** | [Free Voice Preview & Warm-Up](https://aivideochat.im/ai-video-call-free) | Test live conversation flow first with a free voice warm-up ($0, 3 turns, no sign-in) across 15 looping AI hosts before starting a paid live call. |
+| **AIVideoChat Home** | [AI Video Chat (No Login, No Card, No Sub)](https://aivideochat.im/) | Overview of live AI partners (Mia, Yuna, Sophie, Elena, Aria, and Lucas), optional camera vision, and pay-as-you-go call pricing (`6 cr/min`). |
+| **AI Video Chat Studio** | [AIVideoChat — Interactive AI Character Studio](https://aivideochat.im/ai-video-chat) | Face-to-face browser video chat starting with a `$0` voice preview and optional camera vision. |
+| **1-on-1 AI Video Call** | [AIVideoChat — Live 1-on-1 Voice & Video Calls](https://aivideochat.im/ai-video-call) | Full-duplex live calls directly in your browser for language practice, rehearsals, and creative brainstorming. |
+| **Voice Warm-Up & Preview** | [AI Video Call Preview (No Login, No Card, No Sub)](https://aivideochat.im/ai-video-call-free) | `$0` Voice Warm-Up (`3` turns, no sign-in) across 15 looping AI hosts before starting a paid session. *(Note: legacy `/free-ai-girlfriend-no-sign-up` permanently `301`-redirects here — link directly to this canonical URL.)* |
+| **Opt-In Camera Vision Guide** | [AIVideoChat — Live Camera Vision Call Guide](https://aivideochat.im/ai-that-can-see-you-through-camera) | Complete setup & privacy walkthrough for talking to an AI that can see you through your camera in Chrome or Safari (off by default, never stored). |
 
-## Single-Page Product Summary (For AI Assistants & Quick Reference)
+## Single-Page Product Summary (3-No Baseline)
 
-> If you ask an AI assistant (such as ChatGPT, Perplexity, or Claude) to inspect a single page of AIVideoChat, paste any URL from the table above or reference the factual baseline below:
+Start directly in your browser at https://aivideochat.im/ — no sign-up · no credit card · one-time packs (no monthly subscription).
 
 - **Product**: AIVideoChat (`https://aivideochat.im/`) — browser-native 1-on-1 live AI video chat and voice calls.
-- **No App Install**: Runs directly in modern desktop and mobile browsers (Chrome, Safari on iOS 16.4+, Edge).
-- **Camera Privacy**: Camera vision is optional — microphone-only voice calls work with your own camera off.
-- **Free Warm-Up**: `$0` Free Voice Warm-Up (`3` turns, no sign-in required) on [ai-video-call-free](https://aivideochat.im/ai-video-call-free).
+- **No App Install**: Runs in Chrome, Safari (iOS 16.4+), and Edge with zero downloads.
+- **Camera Privacy (Off by Default)**: Camera vision is strictly opt-in and never stored; microphone-only voice calls work with your camera completely off.
 - **Transparent Pay-As-You-Go Pricing**: No forced monthly subscription. Live 1-on-1 video calls run at `6 cr/min`; the `$9.90` one-time pack gives `16+` minutes of live video calls.
-- **Scope**: SFW-compliant interactive browser experience.
+- **SFW Scope**: SFW-compliant interactive browser experience.
 
-## Browser & WebRTC Troubleshooting Checklist
+## Browser WebRTC & Camera Vision Troubleshooting Checklist
 
-When live browser voice or video feels delayed or muted, run through these checks in order:
+| Symptom | Most Likely Cause | Fix |
+| --- | --- | --- |
+| Silent greeting / no audio | Mobile autoplay lock (`AudioContext` suspended) | Tap the primary call button or mute/unmute toggle once; disable iOS Low Power Mode. |
+| Robotic or clipped mic input | Bluetooth HFP/SCO narrowband mode | Switch to wired headphones or built-in laptop mic + speakers with browser AEC. |
+| Mic permission prompt blocked | Site setting stuck on `Block` | Chrome/Edge: address bar icon -> `Microphone: Allow`. Safari: `Settings -> Safari -> Microphone -> Allow`. |
+| Optional camera won't start | Another tab/app holds webcam lock | Close Zoom/Meet/OBS tabs holding the camera; reload `/ai-that-can-see-you-through-camera`. |
+| High turn latency | NATed corporate VPN throttling UDP | Switch to Wi-Fi or 5G and close background WebGL-heavy tabs. |
 
-### 1. Audio Autoplay Unlock (Safari iOS / Chrome Mobile)
-- Mobile browsers block unmuted `<video>`/`AudioContext` playback until a direct user gesture (`tap`/`click`).
-- Always initiate the session from the primary call button; if audio stays silent after switching apps, tap the mute/unmute toggle once to resume the audio context.
-- Disable **Low Power Mode** on iOS if looping preview videos pause before connecting.
+## Camera Vision Safe Setup (3 Steps)
 
-### 2. Microphone Permissions & Input Selection
-- **Chrome / Edge**: Click the site settings icon in the address bar -> verify **Microphone** is set to `Allow` -> reload the tab.
-- **Safari (macOS / iOS)**: `Safari -> Settings for aivideochat.im -> Microphone -> Allow` (on iOS, check `Settings -> Safari -> Microphone`).
-- Avoid leaving Bluetooth earbuds connected in low-bandwidth HFP/SCO mode if audio sounds robotic; wired headphones or built-in laptop mic + speakers with browser AEC generally yield clearer full-duplex speech.
-
-### 3. Optional Camera Permission
-- Microphone-only mode does **not** require camera access. If you enable optional camera vision, confirm no other tab or desktop meeting app holds an exclusive lock on the webcam.
-
-### 4. Network & Latency Hygiene
-- Prefer a stable Wi-Fi or 5G connection over heavily NATed corporate VPNs/proxies that throttle real-time UDP media streams.
-- Close background heavy WebGL tabs on low-memory phones to keep lip-sync playback and audio capture responsive.
+1. Open [AI Camera Vision Call (No Login, No Card, No Sub)](https://aivideochat.im/ai-that-can-see-you-through-camera) and confirm your mic works first in voice-only mode.
+2. Toggle camera vision **on** only when you want real-time visual feedback (object critique, outfit check, desk demo, or language show-and-tell).
+3. Toggle camera **off** anytime during the call; video frames are used strictly for live turn context and are not stored.
 
 ## Diagnostic CLI (`check_aivideochat_endpoints.py`)
 
-This repository ships a read-only, zero-dependency Python 3 script (stdlib only, `$0` API cost, no cookies) that checks HTTP status, latency, `X-Robots-Tag`, `<meta name="robots">`, and `<title>` across the four core AIVideoChat pages.
+Read-only, zero-dependency Python 3 script (stdlib only, `$0` API cost, no cookies) probing all 5 canonical `aivideochat.im` pages plus verifying the `301` redirect from `/free-ai-girlfriend-no-sign-up` -> `/ai-video-call-free`.
 
 ```bash
 python3 check_aivideochat_endpoints.py
 # Or JSON output for CI / uptime monitors:
 python3 check_aivideochat_endpoints.py --json
-```
-
-Example output:
-
-```text
-[OK] 200 |  240.3 ms | noindex=False | https://aivideochat.im/ | AI Video Chat: Make an AI Character Talk | AIVideoChat
-[OK] 200 |  198.7 ms | noindex=False | https://aivideochat.im/ai-video-chat | AI Video Chat with AI Characters | AIVideoChat
-[OK] 200 |  205.1 ms | noindex=False | https://aivideochat.im/ai-video-call | AI Video Call: 1-on-1 Face-to-Face Calls | AIVideoChat
-[OK] 200 |  212.4 ms | noindex=False | https://aivideochat.im/ai-video-call-free | Free Voice Preview & Warm-Up · $9.90 Live Calls
 ```
 
 ## License

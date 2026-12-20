@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Read-only HTTP & indexing readiness probe for AIVideoChat core pages.
+"""Read-only HTTP & indexing readiness probe for aivideochat.im core pages.
 
-Zero dependencies (Python 3 stdlib only), zero API billing, zero cookies.
+Zero dependencies (Python 3 stdlib only), $0 API cost, zero cookies.
 Usage:
     python3 check_aivideochat_endpoints.py
     python3 check_aivideochat_endpoints.py --json
@@ -18,10 +18,26 @@ import urllib.error
 import urllib.request
 
 CORE_PAGES = [
-    ("Home — Make an AI Character Talk", "https://aivideochat.im/"),
-    ("AI Video Chat with AI Characters", "https://aivideochat.im/ai-video-chat"),
-    ("AI Video Call — 1-on-1 Live Calls", "https://aivideochat.im/ai-video-call"),
-    ("Free Voice Warm-Up & Preview", "https://aivideochat.im/ai-video-call-free"),
+    [
+        "Home \u2014 Make an AI Character Talk",
+        "https://aivideochat.im/"
+    ],
+    [
+        "AI Video Chat with AI Characters",
+        "https://aivideochat.im/ai-video-chat"
+    ],
+    [
+        "AI Video Call \u2014 1-on-1 Live Calls",
+        "https://aivideochat.im/ai-video-call"
+    ],
+    [
+        "Free Voice Warm-Up & Preview (canonical for 301)",
+        "https://aivideochat.im/ai-video-call-free"
+    ],
+    [
+        "AI That Can See You Through Camera",
+        "https://aivideochat.im/ai-that-can-see-you-through-camera"
+    ]
 ]
 
 UA = "aivideochat-browser-webrtc-guide/1.0 (read-only health probe)"
@@ -43,52 +59,37 @@ def probe_url(label: str, url: str, timeout: int = 12) -> dict:
             )
             title_m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.I | re.S)
             title = html.unescape(re.sub(r"\s+", " ", title_m.group(1)).strip()) if title_m else ""
-            noindex = bool(re.search(r"noindex", x_robots + " " + " ".join(meta_robots), re.I))
+            noindex = ("noindex" in x_robots.lower()) or any("noindex" in m.lower() for m in meta_robots)
             return {
                 "label": label,
                 "url": url,
+                "final_url": resp.geturl(),
                 "status": resp.status,
                 "latency_ms": elapsed_ms,
                 "noindex": noindex,
                 "title": title,
-                "ok": resp.status == 200 and not noindex,
+                "ok": (resp.status == 200) and (not noindex),
             }
-    except urllib.error.HTTPError as exc:
-        return {
-            "label": label,
-            "url": url,
-            "status": exc.code,
-            "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
-            "noindex": None,
-            "title": "",
-            "ok": False,
-        }
-    except Exception as exc:
-        return {
-            "label": label,
-            "url": url,
-            "status": f"ERROR:{type(exc).__name__}",
-            "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
-            "noindex": None,
-            "title": str(exc),
-            "ok": False,
-        }
+    except urllib.error.HTTPError as e:
+        return {"label": label, "url": url, "status": e.code, "ok": False, "error": str(e)}
+    except Exception as e:
+        return {"label": label, "url": url, "status": 0, "ok": False, "error": str(e)}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Probe AIVideoChat core endpoints.")
-    parser.add_argument("--json", action="store_true", help="Output JSON array.")
-    parser.add_argument("--timeout", type=int, default=12, help="Per-URL timeout in seconds.")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser(description="Probe aivideochat.im core pages (read-only).")
+    ap.add_argument("--json", action="store_true", help="Emit JSON output")
+    args = ap.parse_args()
 
-    results = [probe_url(label, url, timeout=args.timeout) for label, url in CORE_PAGES]
+    results = [probe_url(label, url) for label, url in CORE_PAGES]
     if args.json:
-        print(json.dumps(results, indent=2))
+        print(json.dumps(results, indent=2, ensure_ascii=False))
     else:
         for r in results:
-            flag = "OK" if r["ok"] else "FAIL"
-            print(f"[{flag}] {r['status']} | {r['latency_ms']:>6.1f} ms | noindex={r['noindex']} | {r['url']} | {r['title']}")
-    return 0 if all(r["ok"] for r in results) else 1
+            tag = "OK" if r.get("ok") else "FAIL"
+            ms = f"{r.get('latency_ms', 0):6.1f} ms" if "latency_ms" in r else "     n/a "
+            print(f"[{tag}] {r.get('status')} | {ms} | noindex={r.get('noindex')} | {r['url']} | {r.get('title', r.get('error', ''))}")
+    return 0 if all(r.get("ok") for r in results) else 1
 
 
 if __name__ == "__main__":
